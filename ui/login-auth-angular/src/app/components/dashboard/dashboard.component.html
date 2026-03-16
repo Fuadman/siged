@@ -1,0 +1,12 @@
+<div class="dashboard-container">
+  <h2>Dashboard</h2>
+  <p class="badge">Angular</p>
+
+  <div class="card">
+    <p><strong>Authenticated as:</strong> {{ authService.user?.email || authService.user?.name || authService.user?.sub || 'user' }}</p>
+    <p><strong>User ID:</strong> {{ authService.user?.sub || authService.user?.id }}</p>
+    <p *ngIf="authService.user?.email"><strong>Email:</strong> {{ authService.user?.email }}</p>
+  </div>
+
+  <button (click)="logout()">Logout</button>
+</div>

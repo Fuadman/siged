@@ -1,0 +1,51 @@
+<div class="login-container">
+  <div class="login-card" *ngIf="method === null">
+    <h1>Select Login Method</h1>
+
+    <div class="method-buttons">
+      <button class="method-btn oidc-btn" [disabled]="loading" (click)="method='oidc'">
+        🔐 Login with Identity Provider (OIDC)
+      </button>
+
+      <button class="method-btn jwt-btn" [disabled]="loading" (click)="method='jwt'">
+        ✉️ Login with Email & Password
+      </button>
+
+      <button class="method-btn guest-btn" [disabled]="loading" (click)="loginGuest()">
+        👤 Continue as Guest (Demo)
+      </button>
+    </div>
+  </div>
+
+  <div class="login-card" *ngIf="method === 'oidc'">
+    <button class="back-btn" [disabled]="loading" (click)="goBack()">← Back</button>
+    <h2>Login with Identity Provider</h2>
+    <p>You will be redirected to sign in with your credentials.</p>
+    <button class="login-btn oidc-btn" [disabled]="loading" (click)="loginOidc()">
+      {{ loading ? 'Redirecting...' : 'Continue to Identity Provider' }}
+    </button>
+  </div>
+
+  <div class="login-card" *ngIf="method === 'jwt'">
+    <button class="back-btn" [disabled]="loading" (click)="goBack()">← Back</button>
+    <h2>Email & Password Login</h2>
+
+    <form (ngSubmit)="submitJwt()">
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input id="email" type="email" required [disabled]="loading" [(ngModel)]="email" name="email" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input id="password" type="password" required [disabled]="loading" [(ngModel)]="password" name="password" />
+      </div>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <button type="submit" class="login-btn" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+  </div>
+</div>

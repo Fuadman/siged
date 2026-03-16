@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "services/auth-service"
+		},
+		{
+			"path": "services/user-service"
+		},
+		{
+			"path": "services/docker"
+		},
+		{
+			"path": "ui"
+		}
+	]
+}

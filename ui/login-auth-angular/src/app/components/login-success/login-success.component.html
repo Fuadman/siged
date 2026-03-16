@@ -1,0 +1,9 @@
+<div class="wrapper">
+  <div class="card">
+    <div class="emoji">✅</div>
+    <h1>Login Successful!</h1>
+    <p>Welcome back, <strong>{{ authService.user?.email || authService.user?.name || 'User' }}</strong></p>
+    <p>Redirecting to dashboard in <strong>{{ countdown }}</strong> seconds...</p>
+    <button (click)="continueNow()">Continue to Dashboard</button>
+  </div>
+</div>

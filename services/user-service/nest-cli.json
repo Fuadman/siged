@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/nest-cli.json",
+  "language": "ts",
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "deleteOutDir": true,
+    "webpackConfigFactory": "./webpack-hmr.config",
+    "tsConfigPath": "tsconfig.build.json"
+  }
+}

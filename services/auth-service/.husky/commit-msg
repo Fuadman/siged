@@ -1,0 +1,20 @@
+#!/bin/bash
+# Commit message hook for conventional commits
+
+COMMIT_MSG=$(cat "$1")
+
+# Conventional commit pattern: type(scope): subject
+PATTERN="^(feat|fix|docs|style|refactor|test|chore|ci)(\(.+\))?!?: .{1,50}"
+
+if ! [[ $COMMIT_MSG =~ $PATTERN ]]; then
+    echo "❌ Commit message does not follow Conventional Commits format"
+    echo ""
+    echo "Format: <type>(<scope>): <subject>"
+    echo ""
+    echo "Types: feat, fix, docs, style, refactor, test, chore, ci"
+    echo "Example: feat(auth): add JWT token validation"
+    exit 1
+fi
+
+echo "✅ Commit message format is valid"
+exit 0
